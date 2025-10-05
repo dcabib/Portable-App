@@ -63,4 +63,4 @@ LOAD_BALANCER_DNS=$(kubectl get service portable-service -o jsonpath='{.status.l
 echo ""
 echo ""
 echo "✅ Service deployment completed!"
-echo "🌐 Service URL: http://$LOAD_BALANCER_DNS:8080"
+echo "🌐 Service URL: http://$LOAD_BALANCER_DNS:3000"

@@ -28,7 +28,7 @@ export async function getEndpoint(type: DeploymentType): Promise<string> {
     case 'eks':
       return getEksEndpoint();
     case 'local':
-      return 'http://127.0.0.1:8080';
+      return 'http://127.0.0.1:3000';
     case 'lambda-web-adapter':
       return getLambdaEndpoint('portable-lambda-web-adapter');
     default:
@@ -93,7 +93,7 @@ function getEcsEndpoint(): string {
       "aws cloudformation describe-stacks --stack-name portable-ecs --query 'Stacks[0].Outputs[?OutputKey==`LoadBalancerDNS`].OutputValue' --output text"
     ).toString().trim();
     
-    return `http://${loadBalancerDNS}:8080`;
+    return `http://${loadBalancerDNS}:3000`;
   } catch (error: any) {
     if (error.message.includes('The ECS stack has not been deployed yet')) {
       throw error;
@@ -117,7 +117,7 @@ async function getEksEndpoint(): Promise<string> {
       { encoding: 'utf-8' }
     ).trim();
 
-    return `http://${loadBalancerDns}:8080`;
+    return `http://${loadBalancerDns}:3000`;
   } catch (error: any) {
     if (error.message.includes('The EKS service has not been deployed yet')) {
       throw error;

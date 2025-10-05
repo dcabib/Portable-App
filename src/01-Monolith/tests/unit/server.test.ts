@@ -46,14 +46,14 @@ describe('Server', () => {
     }
   });
 
-  it('should start server on default port 8080 when PORT env is not set', async () => {
+  it('should start server on default port 3000 when PORT env is not set', async () => {
     const { server } = await import('../../server');
 
-    expect(mockListen).toHaveBeenCalledWith(8080, expect.any(Function));
+    expect(mockListen).toHaveBeenCalledWith(3000, expect.any(Function));
     expect(mockConsoleLog).toHaveBeenCalledWith('Starting local development server...');
     expect(mockConsoleLog).toHaveBeenCalledWith('Creating Express application instance');
     expect(mockConsoleLog).toHaveBeenCalledWith('Initializing Express application dependencies');
-    expect(mockConsoleLog).toHaveBeenCalledWith('Using port: 8080');
+    expect(mockConsoleLog).toHaveBeenCalledWith('Using port: 3000');
     // Check for ASCII art and server start message
     expect(mockConsoleLog).toHaveBeenCalledWith(`
  __  __                    _ _ _   _     
@@ -63,7 +63,7 @@ describe('Server', () => {
 |_|  |_|\\___/|_| |_|\\___/|_|_|\\__|_| |_|
 `);
     expect(mockConsoleLog).toHaveBeenCalledWith('🚀 Server successfully started!');
-    expect(mockConsoleLog).toHaveBeenCalledWith('📡 Server running at http://localhost:8080\n');
+    expect(mockConsoleLog).toHaveBeenCalledWith('📡 Server running at http://localhost:3000\n');
   });
 
   it('should start server on specified PORT from environment variable', async () => {

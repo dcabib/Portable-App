@@ -294,7 +294,7 @@ describe('ExpressApiAdapter', () => {
     });
 
     it('should start server and log success message', () => {
-      const port = 8080;
+      const port = 3000;
       apiAdapter.start(port);
 
       expect(mockListen).toHaveBeenCalledWith(port, expect.any(Function));

@@ -65,4 +65,4 @@ aws cloudformation describe-stacks \
 
 echo ""
 echo "✅ Service deployment completed!"
-echo "🌐 Service URL: http://$(aws cloudformation describe-stacks --stack-name portable-ecs --query 'Stacks[0].Outputs[?OutputKey==`LoadBalancerDNS`].OutputValue' --output text):8080"
+echo "🌐 Service URL: http://$(aws cloudformation describe-stacks --stack-name portable-ecs --query 'Stacks[0].Outputs[?OutputKey==`LoadBalancerDNS`].OutputValue' --output text):3000"
